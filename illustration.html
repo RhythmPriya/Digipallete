@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - Illustration Art Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="category.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">DIGIPALLETE</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Explore</a></li>
+                    <li><a href="#">Artists</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search artworks or artists">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-hero-content">
+                <h1>Illustration <span class="gradient-text">Collection</span></h1>
+                <p>Discover the finest digital illustrations created by talented artists from around the world.
+                    From character design to concept art, this collection showcases the boundless creativity of digital illustrators.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select class="filter-select">
+                        <option value="trending">Trending</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Style:</label>
+                    <select class="filter-select">
+                        <option value="all">All Styles</option>
+                        <option value="character">Character Design</option>
+                        <option value="concept">Concept Art</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science Fiction</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price Range:</label>
+                    <select class="filter-select">
+                        <option value="all">All Prices</option>
+                        <option value="under-100">Under $100</option>
+                        <option value="100-500">$100 - $500</option>
+                        <option value="over-500">Over $500</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-artworks">
+        <div class="container">
+            <div class="artwork-grid">
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="https://i.pinimg.com/736x/8a/b5/8d/8ab58ddaaf502a85cc2f89636e4ecb71.jpg" alt="Fantasy & Sci-Fi">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Celestial Guardians</h3>
+                        <div class="artist-info">
+                            <img src="https://i.pinimg.com/736x/8a/b5/8d/8ab58ddaaf502a85cc2f89636e4ecb71.jpg" alt="Artist" class="artist-avatar">
+                            <span>Arin Vex</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">2450.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="https://i.pinimg.com/736x/0d/f9/f3/0df9f33ff3379a66f7c74457561256f1.jpg" alt="Fantasy & Sci-Fi">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>The Last Dragon's Flight</h3>
+                        <div class="artist-info">
+                            <img src="https://i.pinimg.com/736x/0d/f9/f3/0df9f33ff3379a66f7c74457561256f1.jpg" alt="Artist" class="artist-avatar">
+                            <span>Liora Kain</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">1320.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="https://i.pinimg.com/736x/bb/f1/d7/bbf1d7058fcb759e40d36feebae33a4d.jpg" alt="Botanical & Nature">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>The Jungle Sings</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>Noa Verdant</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">1800.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="https://i.pinimg.com/736x/13/3b/df/133bdffb5b999ac80120d7b39f034a24.jpg" alt="Children’s Illustration">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Milo and the Moon Cat</h3>
+                        <div class="artist-info">
+                            <img src="https://i.pinimg.com/736x/13/3b/df/133bdffb5b999ac80120d7b39f034a24.jpg" alt="Artist" class="artist-avatar">
+                            <span>Harper Lin</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">2275.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Chaitanya Mahaprabhu">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Chaitanya Mahaprabhu Story Scroll</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>Dukhushyam Chitrakar</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">1350.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="COVID Awareness">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>COVID Awareness Scroll</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>Lalita Chitrakar</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">2290.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Jagannath Temple">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Jagannath Temple Rituals</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>Sudarshan Maharanar</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">1220.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Manasa Mangal Pat">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Manasa Mangal Pat</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span> Mohan Chitrakar</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">1950.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="pagination-arrow disabled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">12</a>
+                <a href="#" class="pagination-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-artists">
+        <div class="container">
+            <h2>Featured <span class="gradient-text">Illustrators</span></h2>
+            <div class="artist-carousel">
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>DreamCanvas</h3>
+                    <p>85 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>ColorWhisperer</h3>
+                    <p>102 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>StoryVerse</h3>
+                    <p>64 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>DigitalBrush</h3>
+                    <p>91 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay in the <span class="gradient-text">Loop</span></h2>
+                <p>Subscribe to our newsletter for the latest illustration art drops, featured artists, and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="#">Explore</a></li>
+                            <li><a href="#">Artists</a></li>
+                            <li><a href="#">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>My Account</h3>
+                        <ul>
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Favorites</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">My Collection</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="illustration.html" class="active">Illustration</a></li>
+                            <li><a href="3d-art.html">3D Art</a></li>
+                            <li><a href="abstract.html">Abstract</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="pixel-art.html">Pixel Art</a></li>
+                            <li><a href="generative.html">Generative</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

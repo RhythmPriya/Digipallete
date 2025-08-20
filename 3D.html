@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - 3D Art Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="3d-art.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">DIGIPALLETE</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Explore</a></li>
+                    <li><a href="#">Artists</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search artworks or artists">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login-signup.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-hero-content">
+                <h1>3D Art <span class="gradient-text">Collection</span></h1>
+                <p>Explore immersive three-dimensional digital artworks created by skilled 3D artists and modelers. From realistic scenes to abstract sculptures, this collection showcases the depth and creativity of digital 3D art.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select class="filter-select">
+                        <option value="trending">Trending</option>
+                        <option value="newest">Newest</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="character">Character Models</option>
+                        <option value="environment">Environments</option>
+                        <option value="abstract">Abstract</option>
+                        <option value="product">Product Design</option>
+                        <option value="architecture">Architecture</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Price Range:</label>
+                    <select class="filter-select">
+                        <option value="all">All Prices</option>
+                        <option value="under-100">Under $100</option>
+                        <option value="100-500">$100 - $500</option>
+                        <option value="over-500">Over $500</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="category-artworks">
+        <div class="container">
+            <div class="artwork-grid">
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="3D character model">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Future Warrior</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>ModelMaster</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$450.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="3D environment">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Ancient Temple</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>WorldBuilder</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$580.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Abstract 3D sculpture">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Liquid Forms</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>AbstractSculptor</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$320.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="3D product design">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Concept Vehicle</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>IndustrialArtist</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$495.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="3D architectural visualization">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Utopian Tower</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>VirtualArchitect</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$650.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Fantasy creature 3D model">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Dragon Guardian</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>CreatureForgery</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$520.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="Sci-fi 3D scene">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Space Colony</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>FutureCrafter</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$420.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="artwork-card">
+                    <div class="artwork-image">
+                        <img src="/api/placeholder/400/400" alt="3D artwork">
+                        <div class="artwork-hover">
+                            <a href="#" class="btn btn-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                    <div class="artwork-details">
+                        <h3>Geometric Dreams</h3>
+                        <div class="artist-info">
+                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
+                            <span>ShapeFormer</span>
+                        </div>
+                        <div class="artwork-price">
+                            <span class="price">$375.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <a href="#" class="pagination-arrow disabled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">10</a>
+                <a href="#" class="pagination-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-artists">
+        <div class="container">
+            <h2>Featured <span class="gradient-text">3D Artists</span></h2>
+            <div class="artist-carousel">
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>PolygonMaster</h3>
+                    <p>78 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>RenderKing</h3>
+                    <p>112 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>TextureQueen</h3>
+                    <p>94 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+                <div class="artist-card">
+                    <img src="/api/placeholder/150/150" alt="Featured Artist" class="artist-profile">
+                    <h3>ModelSculptor</h3>
+                    <p>67 Artworks</p>
+                    <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay in the <span class="gradient-text">Loop</span></h2>
+                <p>Subscribe to our newsletter for the latest 3D art drops, featured artists, and exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="#">Explore</a></li>
+                            <li><a href="#">Artists</a></li>
+                            <li><a href="#">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>My Account</h3>
+                        <ul>
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Favorites</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">My Collection</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="illustration.html">Illustration</a></li>
+                            <li><a href="3d-art.html" class="active">3D Art</a></li>
+                            <li><a href="abstract.html">Abstract</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="pixel-art.html">Pixel Art</a></li>
+                            <li><a href="generative.html">Generative</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

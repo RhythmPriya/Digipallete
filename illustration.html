@@ -15,10 +15,11 @@
             <div class="logo">DIGIPALLETE</div>
             <nav>
                 <ul>
-                    <li><a href="index.html">Explore</a></li>
-                    <li><a href="#">Artists</a></li>
-                    <li><a href="#">Collections</a></li>
-                    <li><a href="#">Blog</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="connect-wallet.html">Wallet</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
             </nav>
             <div class="user-actions">
@@ -157,16 +158,16 @@
                 </div>
                 <div class="artwork-card">
                     <div class="artwork-image">
-                        <img src="/api/placeholder/400/400" alt="Chaitanya Mahaprabhu">
+                        <img src="https://i.pinimg.com/1200x/0f/0c/7a/0f0c7aa28337cdc1d9f469a4c7b9fd46.jpg" alt="Chaitanya Mahaprabhu">
                         <div class="artwork-hover">
                             <a href="#" class="btn btn-primary btn-sm">View Details</a>
                         </div>
                     </div>
                     <div class="artwork-details">
-                        <h3>Chaitanya Mahaprabhu Story Scroll</h3>
+                        <h3>Whispercraft</h3>
                         <div class="artist-info">
-                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
-                            <span>Dukhushyam Chitrakar</span>
+                            <img src="" alt="Artist" class="artist-avatar">
+                            <span>Lina Aero</span>
                         </div>
                         <div class="artwork-price">
                             <span class="price">1350.00</span>
@@ -175,16 +176,16 @@
                 </div>
                 <div class="artwork-card">
                     <div class="artwork-image">
-                        <img src="/api/placeholder/400/400" alt="COVID Awareness">
+                        <img src="https://i.pinimg.com/1200x/9c/e5/30/9ce5302934e7926825d9c0fbf26c984b.jpg" alt="COVID Awareness">
                         <div class="artwork-hover">
                             <a href="#" class="btn btn-primary btn-sm">View Details</a>
                         </div>
                     </div>
                     <div class="artwork-details">
-                        <h3>COVID Awareness Scroll</h3>
+                        <h3>Eternal Lotus</h3>
                         <div class="artist-info">
-                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
-                            <span>Lalita Chitrakar</span>
+                            <img src="" alt="Artist" class="artist-avatar">
+                            <span>Jade Rivera</span>
                         </div>
                         <div class="artwork-price">
                             <span class="price">2290.00</span>
@@ -193,16 +194,16 @@
                 </div>
                 <div class="artwork-card">
                     <div class="artwork-image">
-                        <img src="/api/placeholder/400/400" alt="Jagannath Temple">
+                        <img src="https://i.pinimg.com/736x/b1/eb/fa/b1ebfa8d8ad182f5a3e6df8339ab6d0a.jpg" alt="Jagannath Temple">
                         <div class="artwork-hover">
                             <a href="#" class="btn btn-primary btn-sm">View Details</a>
                         </div>
                     </div>
                     <div class="artwork-details">
-                        <h3>Jagannath Temple Rituals</h3>
+                        <h3>Cyber Mirage</h3>
                         <div class="artist-info">
-                            <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
-                            <span>Sudarshan Maharanar</span>
+                            <img src="/api/placeholder/30/30" alt="Hermosa" class="artist-avatar">
+                            <span>Drex Orion</span>
                         </div>
                         <div class="artwork-price">
                             <span class="price">1220.00</span>
@@ -211,16 +212,16 @@
                 </div>
                 <div class="artwork-card">
                     <div class="artwork-image">
-                        <img src="/api/placeholder/400/400" alt="Manasa Mangal Pat">
+                        <img src="https://i.pinimg.com/736x/74/76/7b/74767b535ac5f008b0eb1ab26ce601d0.jpg" alt="Manasa Mangal Pat">
                         <div class="artwork-hover">
                             <a href="#" class="btn btn-primary btn-sm">View Details</a>
                         </div>
                     </div>
                     <div class="artwork-details">
-                        <h3>Manasa Mangal Pat</h3>
+                        <h3>Mecha Meow</h3>
                         <div class="artist-info">
                             <img src="/api/placeholder/30/30" alt="Artist" class="artist-avatar">
-                            <span> Mohan Chitrakar</span>
+                            <span> Sierra Vale</span>
                         </div>
                         <div class="artwork-price">
                             <span class="price">1950.00</span>
@@ -352,5 +353,46 @@
             </div>
         </div>
     </footer>
+    <script src="https://cdn.ethers.io/lib/ethers-5.4.umd.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+function loadCategoryArtworks(category) {
+    fetch("http://localhost:8080/digipallete-backend/GetArtworksServlet")
+        .then(res => res.json())
+        .then(data => {
+
+            const filtered = data.filter(art => 
+                art.category && art.category.toLowerCase() === category.toLowerCase()
+            );
+
+            displayArtworks(filtered);
+        });
+}
+
+function displayArtworks(artworks) {
+    const container = document.querySelector(".artwork-grid");
+    container.innerHTML = "";
+
+    artworks.forEach(art => {
+        container.innerHTML += `
+            <div class="artwork-card">
+                <div class="artwork-image">
+                    <img src="http://localhost:8080/digipallete-backend/${art.imageUrl}">
+                    <span class="category-badge">${art.category}</span>
+                    <div class="artwork-hover">
+                        <a href="details.html?id=${art.id}" class="btn btn-primary btn-sm">View Details</a>
+                    </div>
+                </div>
+                <div class="artwork-details">
+                    <h3>${art.title}</h3>
+                    <div class="artwork-price">
+                        <span class="price">$${art.price}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+</script>
 </body>
 </html>

@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connect Your Wallet</title>
-    <!-- Include ethers.js for blockchain interactions -->
-    <script src="https://cdn.ethers.io/lib/ethers-5.4.umd.min.js" type="text/javascript"></script>
+    <title>Connect Your Wallet - DIGIPALLETE</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
     <style>
         :root {
             --card-bg: #1a1c26;
             --border-color: #2d2f3b;
             --light-text: #ffffff;
             --gray-text: #8a8d98;
+            --success-color: #0AE0A5;
+            --error-color: #ff3d71;
         }
         
         body {
@@ -56,10 +57,21 @@
             background-color: rgba(255, 255, 255, 0.08);
         }
         
+        .wallet-option.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .wallet-option.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
         .wallet-icon {
             width: 50px;
             height: 50px;
             margin-right: 20px;
+            font-size: 40px;
         }
         
         .wallet-details {
@@ -85,6 +97,18 @@
             border-radius: 10px;
             background-color: rgba(255, 255, 255, 0.05);
             color: var(--gray-text);
+        }
+        
+        .connect-status.success {
+            background-color: rgba(10, 224, 165, 0.1);
+            border: 1px solid var(--success-color);
+            color: var(--success-color);
+        }
+        
+        .connect-status.error {
+            background-color: rgba(255, 61, 113, 0.1);
+            border: 1px solid var(--error-color);
+            color: var(--error-color);
         }
         
         .back-button {
@@ -114,6 +138,45 @@
             background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+        
+        .login-prompt {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .login-prompt a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background: linear-gradient(90deg, #7000FF, #0AE0A5);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+        
+        .login-prompt a:hover {
+            opacity: 0.9;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid var(--success-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
     </style>
 </head>
 <body>
@@ -124,27 +187,35 @@
                 <p>Select a wallet to connect to the Ethereum network</p>
             </div>
             
-            <div class="wallet-option" id="metamask-option">
-                <img class="wallet-icon" src="images/metamask-logo.svg" alt="MetaMask">
-                <div class="wallet-details">
-                    <div class="wallet-name">MetaMask</div>
-                    <div class="wallet-description">Connect to your MetaMask wallet</div>
-                </div>
+            <div id="login-prompt" class="login-prompt" style="display: none;">
+                <h3>Login Required</h3>
+                <p>Please login to link your wallet to your DIGIPALLETE account</p>
+                <a href="login.html">Login / Sign Up</a>
             </div>
             
-            <div class="wallet-option" id="coinbase-option">
-                <img class="wallet-icon" src="images/coinbase-logo.svg" alt="Coinbase Wallet">
-                <div class="wallet-details">
-                    <div class="wallet-name">Coinbase Wallet</div>
-                    <div class="wallet-description">Connect to your Coinbase wallet</div>
+            <div id="wallet-options">
+                <div class="wallet-option" id="metamask-option">
+                    <div class="wallet-icon">🦊</div>
+                    <div class="wallet-details">
+                        <div class="wallet-name">MetaMask</div>
+                        <div class="wallet-description">Connect to your MetaMask wallet</div>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="wallet-option" id="walletconnect-option">
-                <img class="wallet-icon" src="images/walletconnect-logo.svg" alt="WalletConnect">
-                <div class="wallet-details">
-                    <div class="wallet-name">WalletConnect</div>
-                    <div class="wallet-description">Connect using WalletConnect protocol</div>
+                
+                <div class="wallet-option disabled" id="coinbase-option">
+                    <div class="wallet-icon">💰</div>
+                    <div class="wallet-details">
+                        <div class="wallet-name">Coinbase Wallet</div>
+                        <div class="wallet-description">Coming soon</div>
+                    </div>
+                </div>
+                
+                <div class="wallet-option disabled" id="walletconnect-option">
+                    <div class="wallet-icon">🔗</div>
+                    <div class="wallet-details">
+                        <div class="wallet-name">WalletConnect</div>
+                        <div class="wallet-description">Coming soon</div>
+                    </div>
                 </div>
             </div>
             
@@ -159,15 +230,72 @@
     </div>
 
     <script>
+        const API_BASE_URL = 'http://localhost:8080/digipallete-backend';
+        
+        // Check if user is logged in
+        function isUserLoggedIn() {
+            const authToken = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            return authToken && user;
+        }
+        
+        // Get auth token
+        function getAuthToken() {
+            return localStorage.getItem('token');
+        }
+        
+        // Link wallet to user account
+        async function linkWalletToAccount(walletAddress) {
+            const authToken = getAuthToken();
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/wallet/link`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: new URLSearchParams({
+                        walletAddress: walletAddress
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // Update user data in localStorage
+                    const user = JSON.parse(localStorage.getItem('user'));
+                    user.walletAddress = walletAddress;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    return true;
+                } else {
+                    console.error('Failed to link wallet:', data.error);
+                    return false;
+                }
+            } catch (error) {
+                console.error('Error linking wallet:', error);
+                return false;
+            }
+        }
+        
         document.addEventListener('DOMContentLoaded', function() {
             const connectStatus = document.getElementById('connect-status');
             const metamaskOption = document.getElementById('metamask-option');
-            const coinbaseOption = document.getElementById('coinbase-option');
-            const walletconnectOption = document.getElementById('walletconnect-option');
+            const loginPrompt = document.getElementById('login-prompt');
+            const walletOptions = document.getElementById('wallet-options');
+            
+            // Check if user is logged in
+            if (!isUserLoggedIn()) {
+                loginPrompt.style.display = 'block';
+                walletOptions.style.display = 'none';
+                connectStatus.textContent = 'Please login first to connect your wallet';
+                return;
+            }
             
             // Connect to MetaMask
             metamaskOption.addEventListener('click', async function() {
-                connectStatus.textContent = "Connecting to MetaMask...";
+                connectStatus.className = 'connect-status';
+                connectStatus.innerHTML = '<div class="spinner"></div><p>Connecting to MetaMask...</p>';
                 
                 if (window.ethereum) {
                     try {
@@ -178,7 +306,7 @@
                         await provider.send("eth_requestAccounts", []);
                         const signer = provider.getSigner();
                         
-                        // Get address to confirm connection
+                        // Get address
                         const address = await signer.getAddress();
                         
                         // Get network information
@@ -188,45 +316,85 @@
                         const balance = await provider.getBalance(address);
                         const ethBalance = ethers.utils.formatEther(balance);
                         
+                        // Show initial connection success
+                        connectStatus.className = 'connect-status';
                         connectStatus.innerHTML = `
-                            <p>Connected: ${address.substring(0, 6)}...${address.substring(address.length - 4)}</p>
-                            <p>Network: ${network.name} (Chain ID: ${network.chainId})</p>
-                            <p>Balance: ${parseFloat(ethBalance).toFixed(4)} ETH</p>
+                            <div class="spinner"></div>
+                            <p>Wallet Connected!</p>
+                            <p>Linking to your account...</p>
                         `;
                         
-                        // Store connection info in localStorage
-                        localStorage.setItem('walletConnected', 'true');
-                        localStorage.setItem('walletAddress', address);
-                        localStorage.setItem('walletNetwork', network.name);
-                        localStorage.setItem('walletChainId', network.chainId);
+                        // Link wallet to backend account
+                        const linked = await linkWalletToAccount(address);
                         
-                        // Redirect back to main page with success parameter after showing details
-                        setTimeout(() => {
-                            window.location.href = "index.html?walletConnected=true";
-                        }, 2000);
+                        if (linked) {
+                            // Store connection info in localStorage
+                            localStorage.setItem('walletConnected', 'true');
+                            localStorage.setItem('walletAddress', address);
+                            localStorage.setItem('walletNetwork', network.name);
+                            localStorage.setItem('walletChainId', network.chainId);
+                            localStorage.setItem('walletBalance', ethBalance);
+                            
+                            // Show success message
+                            connectStatus.className = 'connect-status success';
+                            connectStatus.innerHTML = `
+                                <h3>✓ Successfully Connected!</h3>
+                                <p><strong>Address:</strong> ${address.substring(0, 6)}...${address.substring(address.length - 4)}</p>
+                                <p><strong>Network:</strong> ${network.name} (Chain ID: ${network.chainId})</p>
+                                <p><strong>Balance:</strong> ${parseFloat(ethBalance).toFixed(4)} ETH</p>
+                                <p style="margin-top: 15px; color: var(--success-color);">Wallet linked to your account!</p>
+                            `;
+                            
+                            // Redirect after 3 seconds
+                            setTimeout(() => {
+                                window.location.href = "index.html?walletConnected=true";
+                            }, 3000);
+                        } else {
+                            // Show error if linking failed
+                            connectStatus.className = 'connect-status error';
+                            connectStatus.innerHTML = `
+                                <p>Wallet connected but failed to link to your account.</p>
+                                <p>Please try again or contact support.</p>
+                            `;
+                        }
                         
                     } catch (err) {
                         console.error("Connection error:", err);
-                        connectStatus.textContent = "Connection failed. Please try again.";
+                        connectStatus.className = 'connect-status error';
+                        
+                        if (err.code === 4001) {
+                            connectStatus.textContent = "Connection rejected. Please approve the connection in MetaMask.";
+                        } else {
+                            connectStatus.textContent = "Connection failed. Please try again.";
+                        }
                     }
                 } else {
-                    connectStatus.textContent = "MetaMask not installed.";
-                    
-                    // Show install link
-                    connectStatus.innerHTML += '<br><a href="https://metamask.io/download.html" target="_blank" style="color: #0AE0A5; margin-top: 10px; display: inline-block;">Install MetaMask</a>';
+                    connectStatus.className = 'connect-status error';
+                    connectStatus.innerHTML = `
+                        <p>MetaMask not installed.</p>
+                        <a href="https://metamask.io/download.html" target="_blank" 
+                           style="color: var(--success-color); margin-top: 10px; display: inline-block; text-decoration: underline;">
+                           Install MetaMask
+                        </a>
+                    `;
+                }
+            });
+        });
+        
+        // Listen for account changes
+        if (window.ethereum) {
+            window.ethereum.on('accountsChanged', async (accounts) => {
+                if (accounts.length > 0 && isUserLoggedIn()) {
+                    const newAddress = accounts[0];
+                    await linkWalletToAccount(newAddress);
+                    location.reload();
                 }
             });
             
-            // Coinbase Wallet connection
-            coinbaseOption.addEventListener('click', function() {
-                connectStatus.textContent = "Coinbase Wallet support coming soon!";
+            window.ethereum.on('chainChanged', () => {
+                location.reload();
             });
-            
-            // WalletConnect connection
-            walletconnectOption.addEventListener('click', function() {
-                connectStatus.textContent = "WalletConnect support coming soon!";
-            });
-        });
+        }
     </script>
 </body>
 </html>

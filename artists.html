@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - Discover Artists</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cate.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">DIGIPALLETE</a>
+            <nav>
+                <ul>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html" class="active">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search artists">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login-signup.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-hero-content">
+                <h1>Discover Talented <span class="gradient-text">Artists</span></h1>
+                <p>Connect with creative minds from around the world. Follow your favorite artists, explore their portfolios, and collect their masterpieces.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="artists-filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select class="filter-select">
+                        <option value="featured">Featured</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="newest">Newest</option>
+                        <option value="artworks">Most Artworks</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Specialty:</label>
+                    <select class="filter-select">
+                        <option value="all">All Specialties</option>
+                        <option value="illustration">Illustration</option>
+                        <option value="3d">3D Art</option>
+                        <option value="abstract">Abstract</option>
+                        <option value="photography">Photography</option>
+                        <option value="pixel">Pixel Art</option>
+                        <option value="generative">Generative</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="artists-grid-section">
+        <div class="container">
+            <div class="artists-grid">
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d4/Everydays%2C_the_First_5000_Days.jpg/310px-Everydays%2C_the_First_5000_Days.jpg" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgUmUF-yj1dy6z1HGbnIOF5rKLkhNSsIFV63HVGNXsDY1EJevgbkRYVbvZM8yINr0QbTZ4LcwjuTPpf1sbaI2OUdqz3VBpE_TN6LOvTdA&s=10" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Beeple (Mike Winkelmann)</h3>
+                        <p class="artist-specialty">Illustration • Fantasy Art</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>245</strong> Artworks</span>
+                            <span><strong>12.5K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://refikanadol.com/wp-content/uploads/2020/05/MH-Photo-08-2099x1400.jpg" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://refikanadol.com/wp-content/uploads/2024/06/refik-anadol-2024.jpg" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Refik Anadol</h3>
+                        <p class="artist-specialty">Illustration • Concept Art</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>156</strong> Artworks</span>
+                            <span><strong>8.2K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://loish.net/wp-content/uploads/2020/09/patreon_slider.jpg?x53752" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://www.clipstudio.net/wp-content/uploads/2019/08/0037_001.png" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Loish (Lois van Baarle)</h3>
+                        <p class="artist-specialty">3D Art • Character Design</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>89</strong> Artworks</span>
+                            <span><strong>6.7K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://rossdraws.com/cdn/shop/files/a3b60aa7cce180628f75f9ccf1f3f108.png?v=1688667208" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkfUf-chD_j7gkinvSIoKXqlPfr0n9Be-TysIixbkUNbgkJXccyp9X9ZdmQsuqHyAaKe0&usqp=CAU" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Ross Tran (RossDraws)</h3>
+                        <p class="artist-specialty">Abstract • Generative</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>203</strong> Artworks</span>
+                            <span><strong>11.3K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://creativereview.imgix.net/uploads/2020/08/f_editorial_2-scaled.jpg?auto=compress,format&crop=faces,entropy,edges&fit=crop&q=60&w=1920&h=961" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://iq.wiki/cdn-cgi/image/width=1200,quality=95/https://ipfs.everipedia.org/ipfs/QmdeVEjRH9bB9cpTWLurss4Tqifnh5CwmneTu4k8nj8mvH" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Fvckrender (Frederic Duquette)</h3>
+                        <p class="artist-specialty">3D Art • Sci-Fi Aesthetic</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>312</strong> Artworks</span>
+                            <span><strong>15.8K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://i.redd.it/v9ez4m2w46y61.png" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://filmfreeway-production-storage-01-connector.filmfreeway.com/users/avatars/003/952/488/original/63cd4d73f4-avatar.jpg?1714173271" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Paul Robertson</h3>
+                        <p class="artist-specialty">Pixel Art • Game Art</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>178</strong> Artworks</span>
+                            <span><strong>9.1K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://images.hindustantimes.com/img/2021/07/02/550x309/2021-07-01T184448Z_1713339454_RC2E0O9VI6AO_RTRMADP_3_FINTECH-NFT-FEWOCIOUS-OUTCOME_1625198298610_1625198362896.JPG" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://hips.hearstapps.com/hmg-prod/images/fewocious-1624996508.jpg?crop=0.5xw:1xh;center,top&resize=640:*" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Fewocious (Victor Langlois)</h3>
+                        <p class="artist-specialty">Generative • Expressive Digital Painter</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>134</strong> Artworks</span>
+                            <span><strong>7.4K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://neocha-content.oss-cn-hongkong.aliyuncs.com/wp-content/uploads/sites/2/2015/12/archan-nair-07.jpg" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://cdn.shopify.com/s/files/1/0120/9932/1914/files/archan-nair-temp.jpg" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Archan Nair</h3>
+                        <p class="artist-specialty">3D Art • Digital Painting</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>96</strong> Artworks</span>
+                            <span><strong>10.2K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="artist-card-full">
+                    <div class="artist-card-header">
+                        <img src="https://clotmag.com/wp-content/uploads/2019/09/Casey-Reas-Process-13-Software-2-2011.jpg" alt="Artist Cover" class="artist-cover">
+                    </div>
+                    <img src="https://m.media-amazon.com/images/M/MV5BMTQ0ZGZmMzctNzlmOC00Mzk3LTg5N2EtODQ5ZGQ5NjUwOGNkXkEyXkFqcGc@._V1_.jpg" alt="Artist" class="artist-profile-large">
+                    <div class="artist-card-body">
+                        <h3>Casey Reas</h3>
+                        <p class="artist-specialty">Abstract • Mixed Media</p>
+                        <div class="artist-mini-stats">
+                            <span><strong>267</strong> Artworks</span>
+                            <span><strong>14.6K</strong> Followers</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="pagination-arrow disabled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">8</a>
+                <a href="#" class="pagination-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="explore.html">Explore</a></li>
+                            <li><a href="artists.html">Artists</a></li>
+                            <li><a href="collections.html">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>My Account</h3>
+                        <ul>
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Favorites</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">My Collection</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="illustration.html">Illustration</a></li>
+                            <li><a href="3d-art.html">3D Art</a></li>
+                            <li><a href="abstract.html">Abstract</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="pixel-art.html">Pixel Art</a></li>
+                            <li><a href="generative.html">Generative</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

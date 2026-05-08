@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - Art Collections</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cate.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">DIGIPALLETE</a>
+            <nav>
+                <ul>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html" class="active">Collections</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search collections">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login-signup.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-hero-content">
+                <h1>Curated Art <span class="gradient-text">Collections</span></h1>
+                <p>Explore hand-picked collections of exceptional digital art. Each collection tells a unique story and showcases thematic masterpieces from multiple artists.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="collections-filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select class="filter-select">
+                        <option value="featured">Featured</option>
+                        <option value="newest">Newest</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="artworks">Most Artworks</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="illustration">Illustration</option>
+                        <option value="3d">3D Art</option>
+                        <option value="abstract">Abstract</option>
+                        <option value="photography">Photography</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collections-grid-section">
+        <div class="container">
+            <div class="collections-grid">
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+12</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Cyberpunk Dreams</h3>
+                        <p class="collection-description">A futuristic journey through neon-lit cities and digital landscapes.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by CyberNova</span>
+                            </div>
+                            <span class="collection-count">15 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+8</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Abstract Emotions</h3>
+                        <p class="collection-description">Expressing feelings through color, shape, and digital composition.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by AbstractMind</span>
+                            </div>
+                            <span class="collection-count">11 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+20</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Fantasy Realms</h3>
+                        <p class="collection-description">Magical worlds and mythical creatures brought to life through digital art.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by DigitalDreamer</span>
+                            </div>
+                            <span class="collection-count">23 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+14</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>3D Masterpieces</h3>
+                        <p class="collection-description">Stunning three-dimensional artworks showcasing technical excellence.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by PolyMaster</span>
+                            </div>
+                            <span class="collection-count">17 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+9</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Urban Photography</h3>
+                        <p class="collection-description">Capturing the essence of city life through digital photography.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by LensArtist</span>
+                            </div>
+                            <span class="collection-count">12 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+18</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Retro Gaming</h3>
+                        <p class="collection-description">Nostalgic pixel art inspired by classic video games.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by PixelWizard</span>
+                            </div>
+                            <span class="collection-count">21 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+10</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Generative Patterns</h3>
+                        <p class="collection-description">Algorithm-driven art exploring mathematical beauty and complexity.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by CodeArtist</span>
+                            </div>
+                            <span class="collection-count">13 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+
+                <div class="collection-card">
+                    <div class="collection-preview">
+                        <img src="/api/placeholder/500/300" alt="Collection Preview" class="collection-main-image">
+                        <div class="collection-thumbnails">
+                            <img src="/api/placeholder/150/150" alt="Artwork 1">
+                            <img src="/api/placeholder/150/150" alt="Artwork 2">
+                            <img src="/api/placeholder/150/150" alt="Artwork 3">
+                            <div class="thumbnail-overlay">+16</div>
+                        </div>
+                    </div>
+                    <div class="collection-info">
+                        <h3>Nature's Digital Canvas</h3>
+                        <p class="collection-description">Stunning natural landscapes reimagined through digital techniques.</p>
+                        <div class="collection-meta">
+                            <div class="collection-creator">
+                                <img src="/api/placeholder/30/30" alt="Creator" class="creator-avatar">
+                                <span>by NatureCapture</span>
+                            </div>
+                            <span class="collection-count">19 items</span>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-sm">View Collection</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="pagination-arrow disabled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">6</a>
+                <a href="#" class="pagination-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="explore.html">Explore</a></li>
+                            <li><a href="artists.html">Artists</a></li>
+                            <li><a href="collections.html">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>My Account</h3>
+                        <ul>
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Favorites</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">My Collection</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="illustration.html">Illustration</a></li>
+                            <li><a href="3d-art.html">3D Art</a></li>
+                            <li><a href="abstract.html">Abstract</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="pixel-art.html">Pixel Art</a></li>
+                            <li><a href="generative.html">Generative</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

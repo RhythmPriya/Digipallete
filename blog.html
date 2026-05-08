@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cate.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">DIGIPALLETE</a>
+            <nav>
+                <ul>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="blog.html" class="active">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search articles">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login-signup.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-hero">
+        <div class="container">
+            <div class="category-hero-content">
+                <h1>DIGIPALLETE <span class="gradient-text">Blog</span></h1>
+                <p>Stay updated with the latest trends in digital art, artist interviews, tutorials, and insights from the creative community.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-filters">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select class="filter-select">
+                        <option value="all">All Posts</option>
+                        <option value="tutorials">Tutorials</option>
+                        <option value="interviews">Artist Interviews</option>
+                        <option value="trends">Industry Trends</option>
+                        <option value="tips">Tips & Tricks</option>
+                        <option value="news">News</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select class="filter-select">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-post">
+        <div class="container">
+            <div class="featured-post-card">
+                <div class="featured-post-image">
+                    <img src="/api/placeholder/800/450" alt="Featured Post">
+                    <span class="post-badge">Featured</span>
+                </div>
+                <div class="featured-post-content">
+                    <div class="post-meta">
+                        <span class="post-category">Tutorials</span>
+                        <span class="post-date">November 1, 2025</span>
+                    </div>
+                    <h2>Mastering Digital Illustration: A Complete Guide for Beginners</h2>
+                    <p>Learn the essential techniques and tools needed to start your journey in digital illustration. From choosing the right software to understanding color theory and composition.</p>
+                    <div class="post-author">
+                        <img src="/api/placeholder/40/40" alt="Author" class="author-avatar">
+                        <div class="author-info">
+                            <span class="author-name">Sarah Martinez</span>
+                            <span class="author-role">Senior Editor</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary">Read Article</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-posts">
+        <div class="container">
+            <h2>Latest <span class="gradient-text">Articles</span></h2>
+            <div class="blog-grid">
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Artist Interview</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 28, 2025</span>
+                            <span class="read-time">8 min read</span>
+                        </div>
+                        <h3>Behind the Canvas: Interview with CyberNova</h3>
+                        <p>Discover the creative process and inspiration behind one of our most popular digital artists.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Trends</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 25, 2025</span>
+                            <span class="read-time">6 min read</span>
+                        </div>
+                        <h3>The Rise of Generative Art in 2025</h3>
+                        <p>Exploring how algorithm-driven art is reshaping the digital art landscape.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Tips & Tricks</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 22, 2025</span>
+                            <span class="read-time">5 min read</span>
+                        </div>
+                        <h3>10 Essential Tools for 3D Artists</h3>
+                        <p>A comprehensive guide to software, plugins, and hardware that every 3D artist should know.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">News</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 20, 2025</span>
+                            <span class="read-time">4 min read</span>
+                        </div>
+                        <h3>DIGIPALLETE Announces New Artist Program</h3>
+                        <p>Exciting opportunities for emerging artists to showcase their work on our platform.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Tutorials</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 18, 2025</span>
+                            <span class="read-time">10 min read</span>
+                        </div>
+                        <h3>Creating Stunning Abstract Art in Photoshop</h3>
+                        <p>Step-by-step tutorial on crafting mesmerizing abstract compositions using digital tools.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Artist Interview</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 15, 2025</span>
+                            <span class="read-time">7 min read</span>
+                        </div>
+                        <h3>PixelWizard on Retro Gaming Art</h3>
+                        <p>How nostalgia and modern techniques combine to create captivating pixel art.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Tips & Tricks</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 12, 2025</span>
+                            <span class="read-time">6 min read</span>
+                        </div>
+                        <h3>Color Theory for Digital Artists</h3>
+                        <p>Understanding color harmonies and how to use them effectively in your artwork.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Trends</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 10, 2025</span>
+                            <span class="read-time">5 min read</span>
+                        </div>
+                        <h3>The Future of NFT Art Marketplaces</h3>
+                        <p>Examining the evolution of digital art ownership and blockchain technology.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="blog-card">
+                    <div class="blog-card-image">
+                        <img src="/api/placeholder/400/250" alt="Blog Post">
+                        <span class="post-category-badge">Tutorials</span>
+                    </div>
+                    <div class="blog-card-content">
+                        <div class="blog-meta">
+                            <span class="blog-date">October 8, 2025</span>
+                            <span class="read-time">12 min read</span>
+                        </div>
+                        <h3>Building Your First 3D Character</h3>
+                        <p>A beginner-friendly guide to character modeling, texturing, and rendering.</p>
+                        <a href="#" class="read-more">Read More →</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="pagination">
+                <a href="#" class="pagination-arrow disabled">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="#" class="pagination-number active">1</a>
+                <a href="#" class="pagination-number">2</a>
+                <a href="#" class="pagination-number">3</a>
+                <a href="#" class="pagination-number">4</a>
+                <span class="pagination-dots">...</span>
+                <a href="#" class="pagination-number">15</a>
+                <a href="#" class="pagination-arrow">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Never Miss <span class="gradient-text">an Update</span></h2>
+                <p>Subscribe to our blog newsletter and get the latest articles, tutorials, and artist interviews delivered to your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="explore.html">Explore</a></li>
+                            <li><a href="artists.html">Artists</a></li>
+                            <li><a href="collections.html">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>My Account</h3>
+                        <ul>
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Favorites</a></li>
+                            <li><a href="#">Watchlist</a></li>
+                            <li><a href="#">My Collection</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Categories</h3>
+                        <ul>
+                            <li><a href="illustration.html">Illustration</a></li>
+                            <li><a href="3d-art.html">3D Art</a></li>
+                            <li><a href="abstract.html">Abstract</a></li>
+                            <li><a href="photography.html">Photography</a></li>
+                            <li><a href="pixel-art.html">Pixel Art</a></li>
+                            <li><a href="generative.html">Generative</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="payment.js"></script>
+</body>
+</html>

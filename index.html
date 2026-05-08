@@ -8,8 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
-    <script src="script.js"></script>
+    <link rel="stylesheet" href="search-styles.css">
 </head>
 <body>
     <header>
@@ -17,25 +16,30 @@
             <div class="logo">DIGIPALLETE</div>
             <nav>
                 <ul>
-                    <li><a href="#">Explore</a></li>
-                    <li><a href="#">Artists</a></li>
-                    <li><a href="#">Collections</a></li>
-                    <li><a href="#">Blog</a></li>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="connect-wallet.html">Wallet</a></li>
+                    <li><a href="blog.html">Blog</a></li>
                 </ul>
             </nav>
             <div class="user-actions">
                 <div class="search-bar">
-                    <input type="text" placeholder="Search artworks or artists">
-                    <button class="search-icon">
+                    <input type="text" id="search-input" placeholder="Search artworks or artists" autocomplete="off">
+                    <button class="search-icon" id="search-button">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </button>
+                    <!-- Search Results Dropdown -->
+                    <div class="search-results" id="search-results"></div>
                 </div>
                 <a href="login.html" class="btn btn-outline">Login/Sign Up</a>
             </div>
         </div>
     </header>
+
+    <div class="search-overlay" id="search-overlay"></div>
 
     <section class="hero">
         <div class="container">
@@ -44,8 +48,8 @@
                     <h1>Discover, Collect <span class="gradient-text">& Own</span> Extraordinary Digital Art</h1>
                     <p>DIGIPALLETE is the premier marketplace for digital art, where creators and collectors come together. Browse stunning digital artwork from talented artists around the world.</p>
                     <div class="hero-buttons">
-                        <a href="#" class="btn btn-primary">Explore Art</a>
-                        <a href="#" class="btn btn-secondary">Start Creating</a>
+                        <a href="explore.html" class="btn btn-primary">Explore Art</a>
+                        <a href="startcreating.html" class="btn btn-secondary">Start Creating</a>
                     </div>
                 </div>
                 <div class="hero-image">
@@ -71,13 +75,10 @@
                 </div>
             </div>
             <div id="wallet-info-container" class="wallet-info-container">
-                <!-- Wallet information will be loaded here dynamically -->
                 <div class="empty-state">Connect your wallet to view your information</div>
             </div>
         </div>
     </section>
-
-<section class="trending">
 
     <section class="trending">
         <div class="container">
@@ -97,7 +98,8 @@
                             <span>Marc Craig</span>
                         </div>
                         <div class="artwork-price">
-                            <span class="price">1249.00</span>
+                            <span class="price">1249.00 ETH</span>
+                            <button class="btn btn-primary btn-sm" onclick="buyArtwork(0, 1249)">Buy Now</button>
                         </div>
                     </div>
                 </div>
@@ -112,7 +114,8 @@
                             <span>Victoria Topping</span>
                         </div>
                         <div class="artwork-price">
-                            <span class="price">1800.00</span>
+                            <span class="price">1800.00 ETH</span>
+                            <button class="btn btn-primary btn-sm" onclick="buyArtwork(1, 1800)">Buy Now</button>
                         </div>
                     </div>
                 </div>
@@ -127,7 +130,8 @@
                             <span>Lewis Deeney</span>
                         </div>
                         <div class="artwork-price">
-                            <span class="price">3200.00</span>
+                            <span class="price">3200.00 ETH</span>
+                            <button class="btn btn-primary btn-sm" onclick="buyArtwork(2, 3200)">Buy Now</button>
                         </div>
                     </div>
                 </div>
@@ -142,7 +146,8 @@
                             <span>Romain Bonnet</span>
                         </div>
                         <div class="artwork-price">
-                            <span class="price">5000.00</span>
+                            <span class="price">5000.00 ETH</span>
+                            <button class="btn btn-primary btn-sm" onclick="buyArtwork(3, 5000)">Buy Now</button>
                         </div>
                     </div>
                 </div>
@@ -186,28 +191,29 @@
             </div>
             <div class="category-grid">
                 <a href="illustration.html" class="category-card">
-                  <img src="/api/placeholder/300/200" alt="Illustration">
-                  <h3>Illustration</h3>
+                    <img src="https://i.pinimg.com/736x/a6/4e/44/a64e444e09e1e97b9a1cbc8c1ea094b3.jpg" alt="Illustration">
+                    <h3>Illustration</h3>
                 </a>
-            </div>              
                 <div class="category-card">
-                    <img src="/api/placeholder/300/200" alt="3D Art">
-                    <h3>3D Art</h3>
+                    <a href="3D.html" class="category-card">
+                        <img src="https://i.pinimg.com/1200x/0a/be/db/0abedb09c25f0defbed5cdfa146c8b83.jpg" alt="3D Art">
+                        <h3>3D Art</h3>
+                    </a>                   
                 </div>
                 <div class="category-card">
-                    <img src="/api/placeholder/300/200" alt="Abstract">
+                    <img src="https://i.pinimg.com/1200x/4f/35/1a/4f351aa9a6141022dbc63f3384d1bc62.jpg" alt="Abstract">
                     <h3>Abstract</h3>
                 </div>
                 <div class="category-card">
-                    <img src="/api/placeholder/300/200" alt="Photography">
+                    <img src="https://i.pinimg.com/1200x/da/8a/06/da8a06c418cfc105e62aed502acf545d.jpg" alt="Photography">
                     <h3>Photography</h3>
                 </div>
                 <div class="category-card">
-                    <img src="/api/placeholder/300/200" alt="Pixel Art">
+                    <img src="https://i.pinimg.com/736x/74/ad/30/74ad30304ab6178512ebacaec33f282d.jpg" alt="Pixel Art">
                     <h3>Pixel Art</h3>
                 </div>
                 <div class="category-card">
-                    <img src="/api/placeholder/300/200" alt="Generative">
+                    <img src="https://i.pinimg.com/1200x/2b/b3/8c/2bb38c8867ff6378b9846d7b446922e9.jpg" alt="Generative">
                     <h3>Generative</h3>
                 </div>
             </div>
@@ -225,13 +231,13 @@
                 </div>
                 <div class="step-card">
                     <div class="step-number">2</div>
-                    <h3>Create or Collect</h3>
-                    <p>Upload your digital creations or browse existing artworks to add to your collection.</p>
+                    <h3>Connect Your Wallet</h3>
+                    <p>Link your MetaMask wallet to buy, sell, and manage your digital art collection securely.</p>
                 </div>
                 <div class="step-card">
                     <div class="step-number">3</div>
                     <h3>Buy, Sell & Support Artists</h3>
-                    <p>Purchase digital art securely and support talented creators from around the world.</p>
+                    <p>Purchase digital art securely using blockchain technology and support talented creators worldwide.</p>
                 </div>
             </div>
         </div>
@@ -306,5 +312,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Load ethers.js first -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.4.umd.min.js" type="text/javascript"></script>
+    <script src="search-advanced.js"></script>
+    <script src="script.js"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="payment.js"></script>
 </body>
 </html>

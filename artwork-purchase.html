@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Artwork - DIGIPALLETE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="category.css">
+    <link rel="stylesheet" href="purchase-styles.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">DIGIPALLETE</a>
+            <nav>
+                <ul>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search artworks or artists">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <a href="login-signup.html" class="btn btn-outline">Login/Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="purchase-container">
+        <div class="container">
+            <div class="purchase-layout">
+                <!-- Left Side - Artwork Details -->
+                <div class="artwork-preview">
+                    <div class="artwork-main-image">
+                        <img src="/api/placeholder/600/600" alt="Artwork" id="artwork-image">
+                        <span class="artwork-badge">Digital Art</span>
+                    </div>
+                    
+                    <div class="artwork-details-section">
+                        <div class="artist-profile">
+                            <img src="/api/placeholder/50/50" alt="Artist" class="artist-avatar-large">
+                            <div class="artist-info-text">
+                                <h3 id="artist-name">CyberNova</h3>
+                                <p>Digital Artist • 156 Artworks</p>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm">View Profile</a>
+                        </div>
+
+                        <div class="artwork-info">
+                            <h1 id="artwork-title">Neon Genesis</h1>
+                            <p class="artwork-description" id="artwork-description">
+                                A stunning cyberpunk-inspired digital artwork featuring vibrant neon colors and futuristic cityscapes. This piece captures the essence of a digital future where technology and art merge seamlessly.
+                            </p>
+                            
+                            <div class="artwork-metadata">
+                                <div class="meta-item">
+                                    <span class="meta-label">Category</span>
+                                    <span class="meta-value" id="artwork-category">Illustration</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Format</span>
+                                    <span class="meta-value">Digital Download</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Resolution</span>
+                                    <span class="meta-value">4000 x 4000 px</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">File Size</span>
+                                    <span class="meta-value">8.5 MB</span>
+                                </div>
+                            </div>
+
+                            <div class="artwork-tags">
+                                <span class="tag">digital art</span>
+                                <span class="tag">cyberpunk</span>
+                                <span class="tag">neon</span>
+                                <span class="tag">futuristic</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Purchase Panel -->
+                <div class="purchase-panel">
+                    <div class="purchase-card">
+                        <div class="price-section">
+                            <div class="price-label">Price</div>
+                            <div class="price-amount" id="artwork-price">$249.00</div>
+                            <div class="price-info">One-time purchase • Instant download</div>
+                        </div>
+
+                        <div class="license-options">
+                            <h3>License Type</h3>
+                            <div class="license-option selected" data-license="personal" data-price="249.00">
+                                <input type="radio" name="license" id="license-personal" checked>
+                                <label for="license-personal">
+                                    <div class="license-title">Personal Use</div>
+                                    <div class="license-desc">For personal projects and non-commercial use</div>
+                                    <div class="license-price">$249.00</div>
+                                </label>
+                            </div>
+                            <div class="license-option" data-license="commercial" data-price="499.00">
+                                <input type="radio" name="license" id="license-commercial">
+                                <label for="license-commercial">
+                                    <div class="license-title">Commercial Use</div>
+                                    <div class="license-desc">For business and commercial projects</div>
+                                    <div class="license-price">$499.00</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" id="purchase-btn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M9 11L11 13L15 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Purchase Now
+                        </button>
+
+                        <div class="payment-features">
+                            <div class="feature-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Instant Download</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span>High Resolution</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 15V3M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                                <span>Lifetime Access</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="7" width="18" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M8 7V5C8 3.89543 8.89543 3 10 3H14C15.1046 3 16 3.89543 16 5V7" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Secure Payment</span>
+                            </div>
+                        </div>
+
+                        <div class="guarantee-badge">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div>
+                                <strong>30-Day Money Back Guarantee</strong>
+                                <p>Not satisfied? Get a full refund within 30 days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            
+            <div class="modal-header">
+                <h2>Complete Your Purchase</h2>
+                <p>Choose your payment method</p>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>Artwork:</span>
+                    <span id="summary-artwork">Neon Genesis</span>
+                </div>
+                <div class="summary-row">
+                    <span>License:</span>
+                    <span id="summary-license">Personal Use</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="summary-price">$249.00</span>
+                </div>
+            </div>
+
+            <div class="payment-methods">
+                <h3>Select Payment Method</h3>
+                
+                <!-- UPI Payment -->
+                <div class="payment-method" id="upi-method">
+                    <div class="payment-method-header">
+                        <input type="radio" name="payment" id="payment-upi" checked>
+                        <label for="payment-upi">
+                            <div class="payment-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 10H22" stroke="currentColor" stroke-width="2"/>
+                                    <rect x="6" y="14" width="4" height="2" rx="1" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="payment-info">
+                                <strong>UPI Payment</strong>
+                                <p>Pay using Google Pay, PhonePe, Paytm, or any UPI app</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="payment-method-body">
+                        <div class="upi-input-group">
+                            <label for="upi-id">Enter your UPI ID</label>
+                            <input type="text" id="upi-id" placeholder="yourname@upi" class="form-input">
+                            <p class="input-hint">Example: yourname@paytm, yourname@googlepay</p>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="upi-pay-btn">
+                            Pay with UPI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallet Payment -->
+                <div class="payment-method" id="wallet-method">
+                    <div class="payment-method-header">
+                        <input type="radio" name="payment" id="payment-wallet">
+                        <label for="payment-wallet">
+                            <div class="payment-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M21 16V8C21 6.89543 20.1046 6 19 6H5C3.89543 6 3 6.89543 3 8V16C3 17.1046 3.89543 18 5 18H19C20.1046 18 21 17.1046 21 16Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M17 12C17 12.5523 16.5523 13 16 13C15.4477 13 15 12.5523 15 12C15 11.4477 15.4477 11 16 11C16.5523 11 17 11.4477 17 12Z" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <div class="payment-info">
+                                <strong>Digital Wallet</strong>
+                                <p>Paytm, PhonePe, Amazon Pay, or other wallets</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="payment-method-body">
+                        <div class="wallet-options">
+                            <button class="wallet-btn" data-wallet="paytm">
+                                <img src="/api/placeholder/60/30" alt="Paytm">
+                                <span>Paytm</span>
+                            </button>
+                            <button class="wallet-btn" data-wallet="phonepe">
+                                <img src="/api/placeholder/60/30" alt="PhonePe">
+                                <span>PhonePe</span>
+                            </button>
+                            <button class="wallet-btn" data-wallet="googlepay">
+                                <img src="/api/placeholder/60/30" alt="Google Pay">
+                                <span>Google Pay</span>
+                            </button>
+                            <button class="wallet-btn" data-wallet="amazonpay">
+                                <img src="/api/placeholder/60/30" alt="Amazon Pay">
+                                <span>Amazon Pay</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card Payment -->
+                <div class="payment-method" id="card-method">
+                    <div class="payment-method-header">
+                        <input type="radio" name="payment" id="payment-card">
+                        <label for="payment-card">
+                            <div class="payment-icon">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M2 9H22" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="payment-info">
+                                <strong>Credit / Debit Card</strong>
+                                <p>Visa, MasterCard, American Express, RuPay</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="payment-method-body">
+                        <div class="card-input-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456" class="form-input" maxlength="19">
+                        </div>
+                        <div class="card-row">
+                            <div class="card-input-group">
+                                <label for="card-expiry">Expiry Date</label>
+                                <input type="text" id="card-expiry" placeholder="MM/YY" class="form-input" maxlength="5">
+                            </div>
+                            <div class="card-input-group">
+                                <label for="card-cvv">CVV</label>
+                                <input type="text" id="card-cvv" placeholder="123" class="form-input" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="card-input-group">
+                            <label for="card-name">Cardholder Name</label>
+                            <input type="text" id="card-name" placeholder="Name on card" class="form-input">
+                        </div>
+                        <button class="btn btn-primary btn-block" id="card-pay-btn">
+                            Pay with Card
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-security">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L3 7V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Your payment information is secure and encrypted</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>Purchase Successful!</h2>
+            <p>Thank you for your purchase. Your artwork is ready to download.</p>
+            <div class="success-actions">
+                <button class="btn btn-primary" id="download-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+                        <path d="M12 15V3M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Download Artwork
+                </button>
+                <button class="btn btn-outline" id="view-purchases-btn">View My Purchases</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="purchase.js"></script>
+</body>
+</html>

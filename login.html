@@ -1,185 +1,263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIGIPALLETE - Login/Sign Up</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="login-signup.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIPALETTE - Login/Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="login-signup.css" />
 </head>
 <body>
-    <header>
-        <div class="container header-content">
-            <a href="index.html" class="logo">DIGIPALLETE</a>
-            <nav>
-                <ul>
-                    <li><a href="#">Explore</a></li>
-                    <li><a href="#">Artists</a></li>
-                    <li><a href="#">Collections</a></li>
-                    <li><a href="#">Blog</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <header>
+    <div class="container header-content">
+      <a href="index.html" class="logo">DIGIPALETTE</a>
+      <nav>
+        <ul>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="artists.html">Artists</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <main class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="tab-container">
-                    <button class="tab-btn active" data-tab="login">Login</button>
-                    <button class="tab-btn" data-tab="signup">Sign Up</button>
-                </div>
-            </div>
-            
-            <div class="auth-content">
-                <!-- Login Form -->
-                <form id="login-form" class="auth-form active">
-                    <h2>Welcome Back</h2>
-                    <p class="form-subtitle">Log in to access your collection and discover new art</p>
-                    
-                    <div class="form-group">
-                        <label for="login-email">Email</label>
-                        <input type="email" id="login-email" placeholder="Your email address" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="login-password">Password</label>
-                        <input type="password" id="login-password" placeholder="Your password" required>
-                        <div class="password-options">
-                            <div class="remember-me">
-                                <input type="checkbox" id="remember-me">
-                                <label for="remember-me">Remember me</label>
-                            </div>
-                            <a href="#" class="forgot-password">Forgot password?</a>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Login</button>
-                    
-                    <div class="social-login">
-                        <p>Or continue with</p>
-                        <div class="social-buttons">
-                            <button type="button" class="social-btn google-btn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M21.8055 10.0415H21V10H12V14H17.6515C16.827 16.3285 14.6115 18 12 18C8.6865 18 6 15.3135 6 12C6 8.6865 8.6865 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C6.4775 2 2 6.4775 2 12C2 17.5225 6.4775 22 12 22C17.5225 22 22 17.5225 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#FFC107"/>
-                                    <path d="M3.15295 7.3455L6.43845 9.755C7.32745 7.554 9.48045 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C8.15895 2 4.82795 4.1685 3.15295 7.3455Z" fill="#FF3D00"/>
-                                    <path d="M12 22C14.583 22 16.93 21.0115 18.7045 19.404L15.6095 16.785C14.5718 17.5742 13.3038 18.001 12 18C9.39903 18 7.19053 16.3415 6.35853 14.027L3.09753 16.5395C4.75253 19.778 8.11353 22 12 22Z" fill="#4CAF50"/>
-                                    <path d="M21.8055 10.0415H21V10H12V14H17.6515C17.2571 15.1082 16.5467 16.0766 15.608 16.7855L15.6095 16.7845L18.7045 19.4035C18.4855 19.6025 22 17 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#1976D2"/>
-                                </svg>
-                                Google
-                            </button>
-                            <button type="button" class="social-btn twitter-btn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M22 5.897C21.257 6.229 20.457 6.451 19.643 6.557C20.497 6.043 21.14 5.241 21.447 4.297C20.646 4.766 19.765 5.095 18.841 5.277C18.074 4.491 16.999 4 15.84 4C13.582 4 11.751 5.807 11.751 8.038C11.751 8.356 11.788 8.673 11.86 8.977C8.437 8.804 5.419 7.207 3.392 4.736C3.039 5.356 2.838 6.043 2.838 6.781C2.838 8.171 3.56 9.409 4.655 10.129C3.981 10.112 3.329 9.934 2.758 9.631C2.758 9.648 2.758 9.665 2.758 9.683C2.758 11.638 4.156 13.267 6.003 13.636C5.647 13.729 5.274 13.778 4.89 13.778C4.617 13.778 4.354 13.754 4.096 13.709C4.635 15.309 6.134 16.482 7.889 16.513C6.505 17.597 4.745 18.241 2.842 18.241C2.507 18.241 2.175 18.223 1.85 18.188C3.609 19.332 5.696 20 7.913 20C15.834 20 20.126 13.846 20.126 8.511C20.126 8.333 20.119 8.156 20.109 7.979C20.919 7.401 21.622 6.695 22.179 5.893C21.453 6.226 20.671 6.458 19.856 6.568L22 5.897Z" fill="#1DA1F2"/>
-                                </svg>
-                                Twitter
-                            </button>
-                        </div>
-                    </div>
-                </form>
-                
-                <!-- Signup Form -->
-                <form id="signup-form" class="auth-form">
-                    <h2>Join DIGIPALLETE</h2>
-                    <p class="form-subtitle">Create an account to start collecting digital art</p>
-                    
-                    <div class="form-group">
-                        <label for="signup-name">Full Name</label>
-                        <input type="text" id="signup-name" placeholder="Your full name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="signup-email">Email</label>
-                        <input type="email" id="signup-email" placeholder="Your email address" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="signup-password">Password</label>
-                        <input type="password" id="signup-password" placeholder="Create a password" required>
-                        <p class="password-hint">Password must be at least 8 characters</p>
-                    </div>
-                    
-                    <div class="form-group">
-                        <div class="terms-checkbox">
-                            <input type="checkbox" id="terms" required>
-                            <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary">Create Account</button>
-                    
-                    <div class="social-login">
-                        <p>Or sign up with</p>
-                        <div class="social-buttons">
-                            <button type="button" class="social-btn google-btn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M21.8055 10.0415H21V10H12V14H17.6515C16.827 16.3285 14.6115 18 12 18C8.6865 18 6 15.3135 6 12C6 8.6865 8.6865 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C6.4775 2 2 6.4775 2 12C2 17.5225 6.4775 22 12 22C17.5225 22 22 17.5225 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#FFC107"/>
-                                    <path d="M3.15295 7.3455L6.43845 9.755C7.32745 7.554 9.48045 6 12 6C13.5295 6 14.921 6.577 15.9805 7.5195L18.809 4.691C17.023 3.0265 14.634 2 12 2C8.15895 2 4.82795 4.1685 3.15295 7.3455Z" fill="#FF3D00"/>
-                                    <path d="M12 22C14.583 22 16.93 21.0115 18.7045 19.404L15.6095 16.785C14.5718 17.5742 13.3038 18.001 12 18C9.39903 18 7.19053 16.3415 6.35853 14.027L3.09753 16.5395C4.75253 19.778 8.11353 22 12 22Z" fill="#4CAF50"/>
-                                    <path d="M21.8055 10.0415H21V10H12V14H17.6515C17.2571 15.1082 16.5467 16.0766 15.608 16.7855L15.6095 16.7845L18.7045 19.4035C18.4855 19.6025 22 17 22 12C22 11.3295 21.931 10.675 21.8055 10.0415Z" fill="#1976D2"/>
-                                </svg>
-                                Google
-                            </button>
-                            <button type="button" class="social-btn twitter-btn">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M22 5.897C21.257 6.229 20.457 6.451 19.643 6.557C20.497 6.043 21.14 5.241 21.447 4.297C20.646 4.766 19.765 5.095 18.841 5.277C18.074 4.491 16.999 4 15.84 4C13.582 4 11.751 5.807 11.751 8.038C11.751 8.356 11.788 8.673 11.86 8.977C8.437 8.804 5.419 7.207 3.392 4.736C3.039 5.356 2.838 6.043 2.838 6.781C2.838 8.171 3.56 9.409 4.655 10.129C3.981 10.112 3.329 9.934 2.758 9.631C2.758 9.648 2.758 9.665 2.758 9.683C2.758 11.638 4.156 13.267 6.003 13.636C5.647 13.729 5.274 13.778 4.89 13.778C4.617 13.778 4.354 13.754 4.096 13.709C4.635 15.309 6.134 16.482 7.889 16.513C6.505 17.597 4.745 18.241 2.842 18.241C2.507 18.241 2.175 18.223 1.85 18.188C3.609 19.332 5.696 20 7.913 20C15.834 20 20.126 13.846 20.126 8.511C20.126 8.333 20.119 8.156 20.109 7.979C20.919 7.401 21.622 6.695 22.179 5.893C21.453 6.226 20.671 6.458 19.856 6.568L22 5.897Z" fill="#1DA1F2"/>
-                                </svg>
-                                Twitter
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
+  <main class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="tab-container">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="signup">Sign Up</button>
         </div>
-        
-        <div class="auth-image">
-            <img src="https://i.pinimg.com/736x/12/1f/98/121f9882e5f727eb46ef503b59cd3f48.jpg" alt="Digital artwork">
-            <div class="image-overlay">
-                <div class="featured-artwork-info">
-                    <h3>Embrace the Digital Renaissance</h3>
-                    <p>Join thousands of artists and collectors in the growing digital art community</p>
-                </div>
-            </div>
-        </div>
-    </main>
+      </div>
 
-    <footer>
-        <div class="container">
-            <div class="footer-bottom">
-                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
-                <div class="social-links">
-                    <a href="#" class="social-icon">Twitter</a>
-                    <a href="#" class="social-icon">Instagram</a>
-                    <a href="#" class="social-icon">Pinterest</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+      <div class="auth-content">
+        <!-- LOGIN FORM -->
+        <form id="login-form" class="auth-form active">
+          <h2>Welcome Back</h2>
+          <p class="form-subtitle">
+            Log in to access your collection and discover new art
+          </p>
 
-    <script>
-        // Tab switching functionality
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const authForms = document.querySelectorAll('.auth-form');
-        
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tabName = btn.getAttribute('data-tab');
-                
-                // Update active tab button
-                tabBtns.forEach(btn => btn.classList.remove('active'));
-                btn.classList.add('active');
-                
-                // Show the selected form
-                authForms.forEach(form => {
-                    form.classList.remove('active');
-                    if (form.id === `${tabName}-form`) {
-                        form.classList.add('active');
-                    }
-                });
-            });
+          <div class="error-message" id="login-error"></div>
+
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="Your email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="Your password"
+              required
+            />
+            <div class="password-options">
+              <div class="remember-me">
+                <input type="checkbox" id="remember-me" />
+                <label for="remember-me">Remember me</label>
+              </div>
+              <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Login</span>
+            <span class="btn-loading" style="display: none">Loading...</span>
+          </button>
+        </form>
+
+        <!-- SIGNUP FORM -->
+        <form id="signup-form" class="auth-form">
+          <h2>Join DIGIPALETTE</h2>
+          <p class="form-subtitle">
+            Create an account to start collecting digital art
+          </p>
+
+          <div class="error-message" id="signup-error"></div>
+
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <input
+              type="text"
+              id="signup-name"
+              placeholder="Your full name"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email</label>
+            <input
+              type="email"
+              id="signup-email"
+              placeholder="Your email address"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <input
+              type="password"
+              id="signup-password"
+              placeholder="Create a password"
+              required
+            />
+            <p class="password-hint">Password must be at least 8 characters</p>
+          </div>
+
+          <div class="form-group">
+            <div class="terms-checkbox">
+              <input type="checkbox" id="terms" required />
+              <label for="terms">
+                I agree to the
+                <a href="#">Terms of Service</a> and
+                <a href="#">Privacy Policy</a>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loading" style="display: none">Loading...</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="auth-image">
+      <img
+        src="https://i.pinimg.com/736x/12/1f/98/121f9882e5f727eb46ef503b59cd3f48.jpg"
+        alt="Digital artwork"
+      />
+      <div class="image-overlay">
+        <div class="featured-artwork-info">
+          <h3>Embrace the Digital Renaissance</h3>
+          <p>
+            Join thousands of artists and collectors in the growing digital art
+            community
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 DIGIPALETTE. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ✅ Correct backend URL (your running Eclipse project)
+    const API_BASE_URL = "http://localhost:8080/digipallete-backend";
+
+    // --- Tab Switching ---
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".auth-form").forEach((f) => f.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`${btn.dataset.tab}-form`).classList.add("active");
+      });
+    });
+
+    // --- Helper functions ---
+    const showError = (id, msg) => {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = "block";
+    };
+
+    const toggleLoading = (button, state) => {
+      button.querySelector(".btn-text").style.display = state ? "none" : "inline";
+      button.querySelector(".btn-loading").style.display = state ? "inline" : "none";
+      button.disabled = state;
+    };
+
+    // --- LOGIN Handler ---
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value;
+      const password = document.getElementById("login-password").value;
+      const btn = e.target.querySelector(".btn-primary");
+      toggleLoading(btn, true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/digi-login`, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ email, password }),
         });
-    </script>
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(`✅ Login successful! Welcome ${data.user?.fullName || ""}`);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          localStorage.setItem("token", data.token);
+          window.location.href = "index.html";
+        } else {
+          showError("login-error", data.error || "Invalid credentials");
+        }
+      } catch (err) {
+        showError("login-error", "Network error. Please try again.");
+        console.error(err);
+      }
+      toggleLoading(btn, false);
+    });
+
+    // --- SIGNUP Handler (optional, if /signup exists) ---
+    document.getElementById("signup-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fullName = document.getElementById("signup-name").value;
+      const email = document.getElementById("signup-email").value;
+      const password = document.getElementById("signup-password").value;
+      const terms = document.getElementById("terms").checked;
+      const btn = e.target.querySelector(".btn-primary");
+
+      if (!terms)
+        return showError("signup-error", "Please agree to the terms first");
+      if (password.length < 8)
+        return showError("signup-error", "Password must be at least 8 characters");
+
+      toggleLoading(btn, true);
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/digi-signup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ fullName, email, password }),
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          alert(`🎉 Welcome ${data.user?.fullName || ""}! Account created.`);
+          localStorage.setItem("user", JSON.stringify(data.user));
+          window.location.href = "index.html";
+        } else {
+          showError("signup-error", data.error || "Signup failed");
+        }
+      } catch (err) {
+        showError("signup-error", "Network error. Please try again.");
+        console.error(err);
+      }
+      toggleLoading(btn, false);
+    });
+  </script>
 </body>
 </html>

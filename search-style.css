@@ -1,0 +1,426 @@
+/* Search Bar Styles - Complete CSS for Search Functionality */
+
+/* Search Results Dropdown */
+.search-bar {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-section {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-section:last-child {
+    border-bottom: none;
+}
+
+.search-section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--gray-text);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+.search-result-item:last-child {
+    margin-bottom: 0;
+}
+
+.search-result-item:hover {
+    background-color: var(--light-card-bg);
+}
+
+.search-result-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: var(--light-card-bg);
+}
+
+.search-result-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.search-result-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--light-text);
+}
+
+.search-result-meta {
+    font-size: 0.8rem;
+    color: var(--gray-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-no-results {
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.search-no-results p:first-child {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--light-text);
+}
+
+.search-no-results p:last-child {
+    font-size: 0.85rem;
+}
+
+.search-no-results a {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+.search-no-results a:hover {
+    color: var(--hover-color);
+}
+
+.search-view-all {
+    display: block;
+    text-align: center;
+    padding: 12px;
+    margin: 10px;
+    background-color: var(--light-card-bg);
+    border-radius: 8px;
+    color: var(--secondary-color);
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.search-view-all:hover {
+    background-color: rgba(0, 232, 255, 0.1);
+}
+
+/* Search overlay to close dropdown when clicking outside */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: none;
+    background-color: transparent;
+}
+
+.search-overlay.active {
+    display: block;
+}
+
+/* Highlight matching text */
+.highlight {
+    background-color: rgba(112, 0, 255, 0.3);
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-weight: 600;
+    color: var(--light-text);
+}
+
+/* Loading state */
+.search-loading {
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--gray-text);
+}
+
+.search-loading::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+
+/* Custom scrollbar for search results */
+.search-results::-webkit-scrollbar {
+    width: 8px;
+}
+
+.search-results::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+    border-radius: 0 12px 12px 0;
+}
+
+.search-results::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.search-results::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-text);
+}
+
+/* Firefox scrollbar */
+.search-results {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) var(--dark-bg);
+}
+
+/* Search input focus state enhancement */
+.search-bar input:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(0, 232, 255, 0.1);
+}
+
+/* Empty state styling */
+.search-empty-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.3;
+}
+
+/* Category badge in search results */
+.search-category-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    background-color: rgba(112, 0, 255, 0.2);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--secondary-color);
+    margin-left: 5px;
+}
+
+/* Price styling in search results */
+.search-price {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-left: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .search-results {
+        max-height: 400px;
+        left: -20px;
+        right: -20px;
+        width: calc(100% + 40px);
+        border-radius: 8px;
+    }
+    
+    .search-section {
+        padding: 12px 15px;
+    }
+    
+    .search-result-item {
+        padding: 12px 10px;
+    }
+    
+    .search-result-image {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .search-result-title {
+        font-size: 0.9rem;
+    }
+    
+    .search-result-meta {
+        font-size: 0.75rem;
+    }
+    
+    .search-view-all {
+        margin: 8px;
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-results {
+        max-height: 350px;
+    }
+    
+    .search-section {
+        padding: 10px 12px;
+    }
+    
+    .search-result-item {
+        gap: 10px;
+        padding: 10px 8px;
+    }
+    
+    .search-result-image {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .search-no-results {
+        padding: 25px 15px;
+    }
+}
+
+/* Animation for search result items */
+.search-result-item {
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hover effect for better UX */
+.search-result-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.search-result-item {
+    position: relative;
+}
+
+.search-result-item:hover::before {
+    opacity: 1;
+}
+
+/* Search section divider styling */
+.search-section + .search-section::before {
+    content: '';
+    display: block;
+    height: 1px;
+    background: var(--border-color);
+    margin: 0 -20px 15px;
+}
+
+/* Focus visible for accessibility */
+.search-result-item:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* No results icon */
+.search-no-results svg {
+    width: 60px;
+    height: 60px;
+    stroke: var(--gray-text);
+    opacity: 0.3;
+    margin: 0 auto 15px;
+}
+
+/* Skeleton loading state (optional) */
+.search-skeleton {
+    padding: 15px 20px;
+}
+
+.search-skeleton-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.search-skeleton-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--card-bg) 25%, var(--light-card-bg) 50%, var(--card-bg) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.search-skeleton-text {
+    flex: 1;
+}
+
+.search-skeleton-line {
+    height: 12px;
+    background: linear-gradient(90deg, var(--card-bg) 25%, var(--light-card-bg) 50%, var(--card-bg) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.search-skeleton-line:last-child {
+    width: 60%;
+    margin-bottom: 0;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}

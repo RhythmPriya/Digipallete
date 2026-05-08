@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGIPALLETE - Start Creating</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="category.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">DIGIPALLETE</a>
+            <nav>
+                <ul>
+                    <li><a href="explore.html">Explore</a></li>
+                    <li><a href="artists.html">Artists</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search artworks or artists">
+                    <button class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <!-- This will show when user is NOT logged in -->
+                <a href="login.html" class="btn btn-outline user-logged-out">Login/Sign Up</a>
+                <!-- This will show when user IS logged in (hidden by default) -->
+                <a href="#upload-section" class="btn btn-primary user-logged-in" style="display: none;" id="uploadBtn">
+    Upload Artwork
+</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="creator-hero">
+        <div class="container">
+            <div class="creator-hero-content">
+                <h1>Start <span class="gradient-text">Creating</span> Today</h1>
+                <p>Join thousands of artists who are sharing their work and building their audience on DIGIPALLETE. Whether you're a professional or just starting out, we provide the tools and community to help you succeed.</p>
+                <div class="hero-cta">
+                    <!-- Show different CTAs based on login status -->
+                    <div class="user-logged-out">
+                        <a href="login-signup.html" class="btn btn-primary btn-large">Get Started - It's Free</a>
+                        <p class="cta-subtitle">Sign up to start uploading your artwork</p>
+                    </div>
+                    <div class="user-logged-in" style="display: none;">
+                        <a href="#upload-section" class="btn btn-primary btn-large">Upload Your Artwork</a>
+                        <p class="cta-subtitle">Share your creativity with the world</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section - Only visible when logged in -->
+    <section class="upload-section user-logged-in" id="upload-section" style="display: none;">
+        <div class="container">
+            <h2>Upload Your <span class="gradient-text">Artwork</span></h2>
+            <div class="upload-container">
+                <div class="upload-area">
+                    <div class="upload-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Drag and drop your files here</h3>
+                    <p>or click to browse</p>
+                    <button type="button" class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        Choose Files
+                    </button>
+                    <img id="previewImage" style="max-width: 100%; margin-top: 10px; display: none;" />
+                    <p class="upload-info">Supports: JPG, PNG, GIF, WEBP (Max 10MB per file)</p>
+                </div>
+                
+                <div class="upload-form">
+                    <h3>Artwork Details</h3>
+                    <form id="uploadForm" enctype="multipart/form-data">
+                        <input type="file" id="fileInput" name="image" required>
+                        <div class="form-group">
+                            <label for="artwork-title">Title*</label>
+                            <input type="text" id="artwork-title" name="title" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="artwork-description">Description</label>
+                            <textarea id="artwork-description" name="description"></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="artwork-category">Category*</label>
+                                <select id="artwork-category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="Illustration">Illustration</option>
+                                    <option value="3D Art">3D Art</option>
+                                    <option value="Abstract">Abstract</option>
+                                    <option value="Photography">Photography</option>
+                                    <option value="Pixel-art">Pixel Art</option>
+                                    <option value="Generative">Generative</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="artwork-price">Price (USD)*</label>
+                                <input type="number" id="artwork-price" name="price" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="artwork-tags">Tags</label>
+                            <input type="text" id="artwork-tags" placeholder="digital, abstract, colorful (separate with commas)">
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="accept-terms" required>
+                            <label for="accept-terms">I own the rights to this artwork and agree to the <a href="#">Terms of Service</a></label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline">Save as Draft</button>
+                            <button type="submit" class="btn btn-primary">Publish Artwork</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="creator-benefits">
+        <div class="container">
+            <h2>Why Artists <span class="gradient-text">Love</span> DIGIPALLETE</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Easy to Showcase</h3>
+                    <p>Create a stunning portfolio in minutes. Upload your artwork, organize collections, and customize your artist profile to stand out.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3>Sell Your Art</h3>
+                    <p>Set your own prices and keep up to 85% of your sales. We handle payments, licensing, and delivery so you can focus on creating.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                            <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Build Your Audience</h3>
+                    <p>Connect with art collectors and fellow creators. Gain followers, receive feedback, and grow your reputation in the digital art community.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="7" width="20" height="15" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M16 21V5C16 3.89543 15.1046 3 14 3H10C8.89543 3 8 3.89543 8 5V21" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3>Retain Full Rights</h3>
+                    <p>You own your work, always. We never claim rights to your art. You decide how it's used and licensed.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Get Discovered</h3>
+                    <p>Featured placements, trending sections, and curated collections help expose your work to thousands of potential buyers daily.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 11.5C21.0034 12.8199 20.6951 14.1219 20.1 15.3C19.3944 16.7118 18.3098 17.8992 16.9674 18.7293C15.6251 19.5594 14.0782 19.9994 12.5 20C11.1801 20.0034 9.87812 19.6951 8.7 19.1L3 21L4.9 15.3C4.30493 14.1219 3.99656 12.8199 4 11.5C4.00061 9.92179 4.44061 8.37488 5.27072 7.03258C6.10083 5.69028 7.28825 4.6056 8.7 3.90003C9.87812 3.30496 11.1801 2.99659 12.5 3.00003H13C15.0843 3.11502 17.053 3.99479 18.5291 5.47089C20.0052 6.94699 20.885 8.91568 21 11V11.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3>Artist Support</h3>
+                    <p>Dedicated support team, artist resources, tutorials, and an active community ready to help you grow your creative business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-to-start">
+        <div class="container">
+            <h2>How to <span class="gradient-text">Get Started</span></h2>
+            <div class="steps-timeline">
+                <div class="timeline-step">
+                    <div class="step-number-large">1</div>
+                    <div class="step-content">
+                        <h3>Create Your Account</h3>
+                        <p>Sign up for free and set up your artist profile. Add your bio, social links, and profile picture to personalize your presence.</p>
+                    </div>
+                    <div class="step-visual">
+                        <img src="/api/placeholder/400/300" alt="Create Account">
+                    </div>
+                </div>
+
+                <div class="timeline-step reverse">
+                    <div class="step-number-large">2</div>
+                    <div class="step-content">
+                        <h3>Upload Your Artwork</h3>
+                        <p>Upload high-quality images of your digital art. Add titles, descriptions, tags, and set your prices. Organize work into collections.</p>
+                    </div>
+                    <div class="step-visual">
+                        <img src="/api/placeholder/400/300" alt="Upload Artwork">
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="step-number-large">3</div>
+                    <div class="step-content">
+                        <h3>Share & Promote</h3>
+                        <p>Share your profile and artwork on social media. Engage with the community, participate in challenges, and build your following.</p>
+                    </div>
+                    <div class="step-visual">
+                        <img src="/api/placeholder/400/300" alt="Share Work">
+                    </div>
+                </div>
+
+                <div class="timeline-step reverse">
+                    <div class="step-number-large">4</div>
+                    <div class="step-content">
+                        <h3>Start Earning</h3>
+                        <p>When your art sells, we handle everything. Get paid quickly and securely. Track your sales and analytics in your dashboard.</p>
+                    </div>
+                    <div class="step-visual">
+                        <img src="/api/placeholder/400/300" alt="Start Earning">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="container">
+            <h2>Simple, <span class="gradient-text">Transparent</span> Pricing</h2>
+            <p class="pricing-subtitle">No upfront costs. We only succeed when you do.</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Free Account</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$0</span>
+                            <span class="price-period">/forever</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Unlimited uploads</li>
+                        <li>✓ Artist profile page</li>
+                        <li>✓ Community access</li>
+                        <li>✓ Basic analytics</li>
+                        <li>✓ 15% commission on sales</li>
+                    </ul>
+                    <a href="login-signup.html" class="btn btn-outline">Get Started Free</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3>Pro Artist</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$19</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in Free</li>
+                        <li>✓ Custom domain support</li>
+                        <li>✓ Advanced analytics</li>
+                        <li>✓ Priority support</li>
+                        <li>✓ Featured placements</li>
+                        <li>✓ Only 10% commission</li>
+                    </ul>
+                    <a href="login-signup.html" class="btn btn-primary">Start Pro Trial</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Studio</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">$49</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✓ Everything in Pro</li>
+                        <li>✓ Multiple artist accounts</li>
+                        <li>✓ Team collaboration</li>
+                        <li>✓ White-label options</li>
+                        <li>✓ Dedicated account manager</li>
+                        <li>✓ Only 5% commission</li>
+                    </ul>
+                    <a href="login-signup.html" class="btn btn-outline">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="success-stories">
+        <div class="container">
+            <h2>Success <span class="gradient-text">Stories</span></h2>
+            <p class="section-subtitle">Hear from artists who've built their careers on DIGIPALLETE</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"DIGIPALLETE helped me turn my passion into a full-time career. I've sold over 200 pieces in my first year and built an amazing community of supporters."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/api/placeholder/60/60" alt="Artist" class="testimonial-avatar">
+                        <div class="author-details">
+                            <h4>Sarah Chen</h4>
+                            <p>Digital Illustrator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"The exposure I've gotten here is incredible. My work has been featured in collections, and I've connected with clients from around the world."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/api/placeholder/60/60" alt="Artist" class="testimonial-avatar">
+                        <div class="author-details">
+                            <h4>Marcus Rivera</h4>
+                            <p>3D Artist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>"As a new artist, I was nervous about selling my work. DIGIPALLETE made it so easy and the community is incredibly supportive. Best decision I've made!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="/api/placeholder/60/60" alt="Artist" class="testimonial-avatar">
+                        <div class="author-details">
+                            <h4>Emma Thompson</h4>
+                            <p>Abstract Artist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Do I need to be a professional artist?</h3>
+                    <p>Not at all! DIGIPALLETE welcomes artists of all skill levels. Whether you're a seasoned professional or just starting your creative journey, you're welcome here.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What file formats can I upload?</h3>
+                    <p>We accept JPG, PNG, GIF, and WEBP files. For best quality, we recommend high-resolution images (at least 2000px on the longest side).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do I get paid?</h3>
+                    <p>We process payments monthly via PayPal, bank transfer, or Stripe. You'll receive payment within 7 days of the end of each month for all completed sales.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can I sell prints of my digital art?</h3>
+                    <p>Yes! You can offer digital downloads, licensed usage, prints, and more. You have full control over what you sell and how you price it.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Is there a limit to uploads?</h3>
+                    <p>No! All accounts get unlimited uploads. Share as much of your work as you'd like with no restrictions.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What support do you offer?</h3>
+                    <p>We provide email support for all users, priority support for Pro members, and dedicated account managers for Studio members. Plus tutorials, guides, and an active community forum.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your <span class="gradient-text">Creative Journey?</span></h2>
+                <p>Join thousands of artists sharing their work and earning from their passion</p>
+                <div class="cta-buttons">
+                    <div class="user-logged-out">
+                        <a href="login-signup.html" class="btn btn-primary btn-large">Create Your Free Account</a>
+                        <a href="explore.html" class="btn btn-secondary btn-large">Explore Artist Work</a>
+                    </div>
+                    <div class="user-logged-in" style="display: none;">
+                        <a href="#upload-section" class="btn btn-primary btn-large">Upload Your First Artwork</a>
+                        <a href="explore.html" class="btn btn-secondary btn-large">Explore Inspiration</a>
+                    </div>
+                </div>
+                <p class="cta-footnote user-logged-out">No credit card required • Start selling in minutes</p>
+                <p class="cta-footnote user-logged-in" style="display: none;">Share your creativity with the world today</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">DIGIPALLETE</div>
+                    <p>The premier marketplace for extraordinary digital art and collectibles.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h3>Marketplace</h3>
+                        <ul>
+                            <li><a href="explore.html">Explore</a></li>
+                            <li><a href="artists.html">Artists</a></li>
+                            <li><a href="collections.html">Collections</a></li>
+                            <li><a href="#">Featured</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>For Artists</h3>
+                        <ul>
+                            <li><a href="start-creating.html">Start Creating</a></li>
+                            <li><a href="#">Artist Resources</a></li>
+                            <li><a href="#">Success Stories</a></li>
+                            <li><a href="#">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Resources</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Platform Status</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h3>Company</h3>
+                        <ul>
+                            <li><a href="#">About</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 DIGIPALLETE. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">Twitter</a>
+                    <a href="#" class="social-icon">Instagram</a>
+                    <a href="#" class="social-icon">Pinterest</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const isUserLoggedIn = true; 
+        if (isUserLoggedIn) {
+            document.querySelectorAll('.user-logged-in').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.user-logged-out').forEach(el => el.style.display = 'none');
+        } else {
+            document.querySelectorAll('.user-logged-in').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.user-logged-out').forEach(el => el.style.display = 'block');
+        }
+    </script>
+
+<script>
+document.getElementById("fileInput").addEventListener("change", function(event) {
+    const file = event.target.files[0];
+
+    if (file) {
+        const preview = document.getElementById("previewImage");
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+</script>
+<script>
+document.getElementById("uploadForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    try {
+        const response = await fetch("http://localhost:8080/digipallete-backend/UploadArtworkServlet", {
+            method: "POST",
+            body: formData,
+            credentials: "include"
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            alert("Uploaded successfully!");
+            this.reset();
+        } else {
+            alert(result.message);
+        }
+
+    } catch (err) {
+        console.error(err);
+        alert("Upload failed");
+    }
+});
+</script>
+<script>
+document.getElementById("uploadBtn").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const section = document.getElementById("upload-section");
+
+    // make sure it's visible (because it's hidden by default)
+    section.style.display = "block";
+
+    // smooth scroll to upload section
+    section.scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
